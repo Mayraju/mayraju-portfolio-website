@@ -1,12 +1,11 @@
+// Smooth-scroll only for valid in-page navigation links.
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (event) => {
+        const targetId = anchor.getAttribute('href');
+        const target = targetId && document.querySelector(targetId);
+        if (!target) return;
 
-// Smooth scroll
-document.querySelectorAll('a').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        if (this.hash !== "") {
-            e.preventDefault();
-            document.querySelector(this.hash).scrollIntoView({
-                behavior: 'smooth'
-            });
-        }
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 });
